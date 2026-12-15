@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Базовый уровень — мониторинг датчиков</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="dashboard">
+  <aside class="dashboard__sidebar"><h2 class="dashboard__logo">РЭС-Монитор</h2><p class="sidebar-note">Узел РЭС-01</p><nav class="nav" aria-label="Навигация"><a class="nav__link nav__link--active" href="#overview">Обзор</a><a class="nav__link" href="#sensors">Датчики</a><a class="nav__link" href="#events">Журнал</a></nav><div class="sidebar-state"><i></i> Связь установлена</div></aside>
+  <main class="dashboard__main" id="overview">
+    <header class="topbar"><div><p class="eyebrow">Система телеметрии · Базовый уровень</p><h1>Панель мониторинга датчиков</h1></div><div class="topbar__status"><span class="status status--ok">ОНЛАЙН</span><time>10:15:22</time></div></header>
+    <section class="summary-row" aria-label="Сводные показатели"><article class="summary-card"><span>Всего датчиков</span><strong>04</strong></article><article class="summary-card"><span>В норме</span><strong>03</strong></article><article class="summary-card"><span>Требуют внимания</span><strong>01</strong></article></section>
+    <section class="sensor-section" id="sensors"><div class="section-heading"><div><p class="eyebrow">Измерения</p><h2>Показания датчиков</h2></div><span class="muted">Обновление: 5 секунд</span></div>
+      <div class="sensor-grid">
+        <article class="sensor-card"><h3>Температура корпуса</h3><strong>42,8 °C</strong><span class="status status--ok">Норма</span><small>Допустимо: 20–60 °C</small></article>
+        <article class="sensor-card"><h3>Давление</h3><strong>101,3 кПа</strong><span class="status status--ok">Норма</span><small>Допустимо: 95–110 кПа</small></article>
+        <article class="sensor-card sensor-card--warning"><h3>Напряжение питания</h3><strong>19,4 В</strong><span class="status status--warning">Внимание</span><small>Нижний порог: 20 В</small></article>
+        <article class="sensor-card"><h3>Частота сигнала</h3><strong>1,25 ГГц</strong><span class="status status--ok">Норма</span><small>Допустимо: 1,0–1,5 ГГц</small></article>
+      </div>
+    </section>
+    <section class="box-demo"><div><p class="eyebrow">Блочная модель</p><h2>Сравнение box-sizing</h2><p>Оба демонстрационных элемента имеют заданную ширину 240 px.</p></div><div class="box-demo__row"><div class="box-example box-example--content"><b>content-box</b><span>240 + 24 + 4 = 268 px</span></div><div class="box-example box-example--border"><b>border-box</b><span>Итоговая ширина = 240 px</span></div></div></section>
+    <section class="event-log" id="events"><h2>Журнал событий</h2><p>10:14:58 — опрос датчиков завершён</p><p class="event-log__warning">10:15:06 — напряжение ниже порога</p><p>10:15:12 — канал связи стабилен</p></section>
+    <footer class="page-footer">Вариант 1 · Базовый уровень · Демонстрационные данные</footer>
+  </main>
+</div>
+</body></html>
