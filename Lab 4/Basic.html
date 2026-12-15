@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мониторинг температуры датчиков</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Внутренний CSS: локальное оформление демонстрационной подписи. */
+        .connection-demo__internal {
+            color: rgb(25, 135, 84);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <p class="page-header__eyebrow">Система телеметрии · объект № 01</p>
+        <h1 id="page-title">Мониторинг температуры датчиков</h1>
+        <p class="page-header__description">Текущие показания и состояние температурных каналов</p>
+    </header>
+
+    <main class="page-main">
+        <section class="overview" aria-labelledby="overview-title">
+            <h2 id="overview-title">Сводная информация</h2>
+            <div class="overview__items">
+                <article class="overview-card">
+                    <span class="overview-card__label">Датчиков всего</span>
+                    <strong class="overview-card__value">04</strong>
+                </article>
+                <article class="overview-card">
+                    <span class="overview-card__label">В норме</span>
+                    <strong class="overview-card__value overview-card__value--ok">03</strong>
+                </article>
+                <article class="overview-card overview-card--warning">
+                    <span class="overview-card__label">Требуют внимания</span>
+                    <strong class="overview-card__value overview-card__value--alert">01</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="sensors" aria-labelledby="sensors-title">
+            <h2 id="sensors-title">Показания датчиков</h2>
+            <div class="sensor-grid">
+                <article class="sensor-card">
+                    <div class="sensor-card__topline"><span class="sensor-card__id">TEMP-01</span><span class="status status--normal">Норма</span></div>
+                    <h3 class="sensor-card__name">Серверная стойка A</h3>
+                    <p class="sensor-card__value">22,4 <span>°C</span></p>
+                    <p class="sensor-card__note">Допустимый диапазон: 18–27 °C</p>
+                </article>
+                <article class="sensor-card">
+                    <div class="sensor-card__topline"><span class="sensor-card__id">TEMP-02</span><span class="status status--normal">Норма</span></div>
+                    <h3 class="sensor-card__name">Серверная стойка B</h3>
+                    <p class="sensor-card__value">23,1 <span>°C</span></p>
+                    <p class="sensor-card__note">Допустимый диапазон: 18–27 °C</p>
+                </article>
+                <article class="sensor-card sensor-card--warning">
+                    <div class="sensor-card__topline"><span class="sensor-card__id">TEMP-03</span><span class="status status--warning">Предупреждение</span></div>
+                    <h3 class="sensor-card__name">Шкаф питания</h3>
+                    <p class="sensor-card__value sensor-card__value--alert">31,8 <span>°C</span></p>
+                    <p class="sensor-card__note">Превышен контрольный порог: 30 °C</p>
+                </article>
+                <article class="sensor-card">
+                    <div class="sensor-card__topline"><span class="sensor-card__id">TEMP-04</span><span class="status status--normal">Норма</span></div>
+                    <h3 class="sensor-card__name">Помещение связи</h3>
+                    <p class="sensor-card__value">20,6 <span>°C</span></p>
+                    <p class="sensor-card__note">Допустимый диапазон: 18–27 °C</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="system-state" aria-labelledby="state-title">
+            <h2 id="state-title">Состояние системы</h2>
+            <p><strong>Связь:</strong> активна</p>
+            <p><strong>Последнее обновление:</strong> 12.12.2026, 13:45</p>
+        </section>
+
+        <section class="connection-demo" aria-labelledby="demo-title">
+            <h2 id="demo-title">Способы подключения CSS</h2>
+            <p class="connection-demo__external">Внешний CSS подключён через файл css/styles.css.</p>
+            <p class="connection-demo__internal">Внутренний CSS задан в элементе style в секции head.</p>
+            <p class="connection-demo__inline" style="text-decoration: underline;">Встроенный CSS задан атрибутом style непосредственно у этого абзаца.</p>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Учебный макет панели мониторинга · Лабораторная работа № 4</p>
+    </footer>
+</body>
+</html>

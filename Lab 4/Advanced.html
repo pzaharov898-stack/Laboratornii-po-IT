@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Учебная панель мониторинга РЭС: группы датчиков, телеметрия, журнал событий и статусы.">
+    <title>Панель мониторинга РЭС</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Внутренний CSS оставлен для демонстрации второго способа подключения. */
+        .connection-note {
+            color: rgb(25, 135, 84);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-brand">
+            <span class="app-brand__mark" aria-hidden="true">РЭС</span>
+            <div>
+                <p class="app-brand__eyebrow">Единая система контроля</p>
+                <h1 id="main-title">Панель мониторинга РЭС</h1>
+            </div>
+        </div>
+        <div class="header-meta">
+            <span class="connection-state"><span class="connection-state__indicator"></span>Связь установлена</span>
+            <span class="header-meta__time">12 декабря 2026 · 13:45</span>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <p class="sidebar__caption">РАЗДЕЛЫ СИСТЕМЫ</p>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <ul>
+                    <li><a href="#overview">Обзор</a></li>
+                    <li><a href="#sensor-groups">Группы датчиков</a></li>
+                    <li><a href="#telemetry">Телеметрия</a></li>
+                    <li><a href="#event-log">Журнал событий</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar__footer">
+                <span>Рабочее место</span>
+                <strong>Диспетчерская · № 01</strong>
+            </div>
+        </aside>
+
+        <main class="dashboard">
+            <section class="welcome" id="overview" aria-labelledby="welcome-title">
+                <div>
+                    <p class="section-label">ОБЩАЯ ИНФОРМАЦИЯ</p>
+                    <h2 id="welcome-title">Состояние радиоэлектронной системы</h2>
+                    <p class="welcome__lead">Панель объединяет сведения о температурных, энергетических и сетевых датчиках, помогает оценить текущие параметры и просмотреть события.</p>
+                </div>
+                <div class="welcome__summary">
+                    <span class="welcome__summary-label">Общий статус</span>
+                    <strong class="status-chip status-chip--normal">Штатная работа</strong>
+                </div>
+            </section>
+
+            <section class="metrics-grid" aria-label="Сводные показатели">
+                <article class="metric-card">
+                    <span class="metric-card__label">Активные датчики</span>
+                    <strong class="metric-card__value">24 <small>/ 26</small></strong>
+                    <span class="metric-card__hint">Два канала на диагностике</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-card__label">Средняя температура</span>
+                    <strong class="metric-card__value">23,7 <small>°C</small></strong>
+                    <span class="metric-card__hint">В пределах нормы</span>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-card__label">Качество связи</span>
+                    <strong class="metric-card__value">98,6 <small>%</small></strong>
+                    <span class="metric-card__hint">Стабильный канал</span>
+                </article>
+                <article class="metric-card metric-card--attention">
+                    <span class="metric-card__label">Активные предупреждения</span>
+                    <strong class="metric-card__value">02</strong>
+                    <span class="metric-card__hint">Требуют проверки</span>
+                </article>
+            </section>
+
+            <section class="content-panel" id="sensor-groups" aria-labelledby="groups-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">КОНТРОЛЬ ОБОРУДОВАНИЯ</p>
+                        <h2 id="groups-title">Группы датчиков</h2>
+                    </div>
+                    <span class="panel-heading__note">Всего групп: 03</span>
+                </div>
+                <div class="group-grid">
+                    <article class="group-card">
+                        <div class="group-card__top"><span class="group-card__icon" aria-hidden="true">Т</span><span class="group-status group-status--ok">Норма</span></div>
+                        <h3>Температурные датчики</h3>
+                        <p class="group-card__value">08 <span>устройств</span></p>
+                        <p class="group-card__description">Контроль температуры аппаратных шкафов и серверных стоек.</p>
+                    </article>
+                    <article class="group-card">
+                        <div class="group-card__top"><span class="group-card__icon" aria-hidden="true">Э</span><span class="group-status group-status--ok">Норма</span></div>
+                        <h3>Датчики питания</h3>
+                        <p class="group-card__value">06 <span>устройств</span></p>
+                        <p class="group-card__description">Контроль напряжения и состояния линий электропитания.</p>
+                    </article>
+                    <article class="group-card group-card--attention">
+                        <div class="group-card__top"><span class="group-card__icon" aria-hidden="true">С</span><span class="group-status group-status--attention">Внимание</span></div>
+                        <h3>Сетевые датчики</h3>
+                        <p class="group-card__value">10 <span>устройств</span></p>
+                        <p class="group-card__description">Контроль задержки, доступности узлов и качества канала.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="content-panel" id="telemetry" aria-labelledby="telemetry-title">
+                <div class="panel-heading panel-heading--tools">
+                    <div>
+                        <p class="section-label">ТЕКУЩИЕ ИЗМЕРЕНИЯ</p>
+                        <h2 id="telemetry-title">Показания телеметрии</h2>
+                    </div>
+                    <form class="filter-form" action="#telemetry" method="get">
+                        <label class="visually-hidden" for="sensor-search">Поиск датчика</label>
+                        <input id="sensor-search" name="sensor" type="text" placeholder="Поиск по ID датчика">
+                        <button type="button" class="filter-form__button">Найти</button>
+                    </form>
+                </div>
+                <div class="table-wrap">
+                    <table class="telemetry-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID датчика</th>
+                                <th scope="col">Группа</th>
+                                <th scope="col">Показание</th>
+                                <th scope="col">Единица</th>
+                                <th scope="col">Статус</th>
+                                <th scope="col">Обновление</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TEMP-01</td><td>Температура</td><td>22,4</td><td>°C</td><td><span class="table-status table-status--ok">Норма</span></td><td>13:45:18</td>
+                            </tr>
+                            <tr>
+                                <td>PWR-02</td><td>Питание</td><td>221,6</td><td>В</td><td><span class="table-status table-status--ok">Норма</span></td><td>13:45:17</td>
+                            </tr>
+                            <tr>
+                                <td>NET-04</td><td>Сеть</td><td>118</td><td>мс</td><td><span id="critical-status" class="table-status status-chip">Проверка</span></td><td>13:45:12</td>
+                            </tr>
+                            <tr>
+                                <td>TEMP-05</td><td>Температура</td><td>24,1</td><td>°C</td><td><span class="table-status table-status--ok">Норма</span></td><td>13:45:10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-caption">Демонстрационные значения предназначены для учебного макета.</p>
+            </section>
+
+            <section class="content-panel" id="event-log" aria-labelledby="events-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">ИСТОРИЯ ИЗМЕНЕНИЙ</p>
+                        <h2 id="events-title">Журнал событий</h2>
+                    </div>
+                    <span class="panel-heading__note">Последние сообщения</span>
+                </div>
+                <ul class="event-list">
+                    <li class="event-list__item event-list__item--info">
+                        <span class="event-list__time">13:40:02</span>
+                        <div><strong>Связь восстановлена</strong><p>Канал NET-02 перешёл в штатный режим.</p></div>
+                        <span class="event-level">Информация</span>
+                    </li>
+                    <li class="event-list__item event-list__item--warning">
+                        <span class="event-list__time">13:42:36</span>
+                        <div><strong>Повышена задержка</strong><p>Узел NET-04 требует дополнительной проверки.</p></div>
+                        <span class="event-level">Предупреждение</span>
+                    </li>
+                    <li class="event-list__item event-list__item--critical">
+                        <span class="event-list__time">13:44:11</span>
+                        <div><strong>Контрольный порог достигнут</strong><p>Показатель тестового канала превысил заданное значение.</p></div>
+                        <span class="event-level">Внимание</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="content-panel connection-panel" aria-labelledby="connection-title">
+                <h2 id="connection-title">Демонстрация способов подключения CSS</h2>
+                <p class="connection-panel__external">Внешний CSS подключён из файла css/styles.css и используется для основного оформления страницы.</p>
+                <p class="connection-note">Внутренний CSS оформляет эту подпись через элемент style в head.</p>
+                <p class="connection-panel__inline" style="text-decoration: underline;">Встроенный CSS задан атрибутом style непосредственно у элемента.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="app-footer">
+        <p>Панель мониторинга РЭС · Учебный проект · Лабораторная работа № 4</p>
+    </footer>
+</body>
+</html>

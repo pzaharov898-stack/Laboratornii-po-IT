@@ -1,0 +1,706 @@
+/* =========================================================
+   1. Базовые правила и типографика
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #233247;
+    background-color: #edf2f7;
+    font-size: 16px;
+}
+
+body {
+    min-width: 320px;
+    line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+    color: #1d3552;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 1.22rem;
+}
+
+/* =========================================================
+   2. Шапка и общая компоновка
+   ========================================================= */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 30px;
+    background-color: #142b45;
+    color: #ffffff;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.app-brand__mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background-color: rgba(68, 145, 207, 0.24);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.app-brand__eyebrow,
+.section-label,
+.sidebar__caption {
+    color: #80a9d0;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+#main-title {
+    color: #ffffff;
+    font-size: 1.3rem;
+    letter-spacing: 0.01em;
+}
+
+.header-meta {
+    display: grid;
+    justify-items: end;
+    gap: 3px;
+    color: #d7e5f2;
+    font-size: 0.78rem;
+}
+
+.connection-state__indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: #45bd83;
+    box-shadow: 0 0 0 4px rgba(69, 189, 131, 0.14);
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    max-width: 1500px;
+    min-height: calc(100vh - 128px);
+    margin: 0 auto;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 27px 17px;
+    border-right: 1px solid #dfe6ee;
+    background-color: #ffffff;
+}
+
+.sidebar__caption {
+    margin: 0 10px 13px;
+    color: #8292a5;
+}
+
+/* Комбинированный селектор потомка: ссылки внутри nav. */
+.main-nav a {
+    position: relative;
+    display: block;
+    margin-bottom: 4px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #52677e;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* Псевдоклассы :hover и :focus. */
+.main-nav a:hover,
+.main-nav a:focus {
+    outline: none;
+    background-color: #eaf3fb;
+    color: #1769aa;
+}
+
+/* Дочерний селектор и псевдокласс :first-child. */
+.main-nav > ul > li:first-child a {
+    background-color: #eaf3fb;
+    color: #1769aa;
+    font-weight: 750;
+}
+
+.main-nav > ul > li {
+    list-style: none;
+}
+
+.sidebar__footer {
+    display: grid;
+    gap: 3px;
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid #e1e8ef;
+    border-radius: 9px;
+    background-color: #f7f9fc;
+    color: #75879a;
+    font-size: 0.72rem;
+}
+
+.sidebar__footer strong {
+    color: #334a62;
+    font-size: 0.8rem;
+}
+
+.dashboard {
+    width: min(1200px, 100%);
+    padding: 27px 30px;
+}
+
+/* =========================================================
+   3. Приветственный блок и сводные показатели
+   ========================================================= */
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 19px;
+    padding: 22px 24px;
+    border: 1px solid #dfe7ef;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+.section-label {
+    margin-bottom: 5px;
+    color: #2f80c9;
+}
+
+.welcome h2 {
+    font-size: 1.28rem;
+}
+
+/* Псевдоэлемент ::first-letter выделяет первую букву абзаца. */
+.welcome__lead::first-letter {
+    color: #1769aa;
+    font-size: 1.45em;
+    font-weight: 800;
+}
+
+/* Псевдоэлемент ::first-line задаёт акцент первой строке текста. */
+.welcome__lead::first-line {
+    font-weight: 600;
+}
+
+.welcome__lead {
+    max-width: 750px;
+    margin-top: 8px;
+    color: #718198;
+    font-size: 0.87rem;
+    line-height: 1.7;
+}
+
+.welcome__summary {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 6px;
+    justify-items: start;
+}
+
+.welcome__summary-label {
+    color: #8292a5;
+    font-size: 0.72rem;
+}
+
+.status-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: #e4f5ec;
+    color: #167447;
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+
+.status-chip--normal {
+    background-color: #e4f5ec;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.metric-card {
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid #e0e7ef;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.metric-card--attention {
+    border-color: #efd2a5;
+    background-color: rgba(255, 248, 236, 0.9);
+}
+
+.metric-card__label {
+    color: #718198;
+    font-size: 0.76rem;
+}
+
+.metric-card__value {
+    color: #1d5e91;
+    font-size: 1.75rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.metric-card__value small {
+    color: #8292a5;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.metric-card__hint {
+    color: #8292a5;
+    font-size: 0.7rem;
+}
+
+/* =========================================================
+   4. Карточки групп датчиков
+   ========================================================= */
+.content-panel {
+    margin-bottom: 19px;
+    padding: 21px;
+    border: 1px solid #e0e7ef;
+    border-radius: 11px;
+    background-color: #ffffff;
+    box-shadow: 0 5px 18px rgba(27, 55, 82, 0.045);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.panel-heading__note {
+    color: #8292a5;
+    font-size: 0.74rem;
+}
+
+.group-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.group-card {
+    padding: 16px;
+    border: 1px solid #e2e9f0;
+    border-radius: 9px;
+    background-color: #fbfcfe;
+}
+
+.group-card--attention {
+    border-color: #efd2a5;
+    background-color: rgba(255, 248, 236, 0.85);
+}
+
+.group-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.group-card__icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 8px;
+    background-color: #e7f1fa;
+    color: #1769aa;
+    font-weight: 800;
+}
+
+.group-status {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 750;
+}
+
+.group-status--ok {
+    background-color: #e4f5ec;
+    color: #167447;
+}
+
+.group-status--attention {
+    background-color: #ffedce;
+    color: #8a4c00;
+}
+
+.group-card h3 {
+    margin-top: 13px;
+    font-size: 0.94rem;
+}
+
+.group-card__value {
+    margin-top: 5px;
+    color: #1769aa;
+    font-size: 1.45rem;
+    font-weight: 750;
+}
+
+.group-card__value span {
+    color: #8292a5;
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+
+.group-card__description {
+    margin-top: 5px;
+    color: #78889a;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   5. Фильтр и таблица телеметрии
+   ========================================================= */
+.panel-heading--tools {
+    align-items: end;
+}
+
+.filter-form {
+    display: flex;
+    gap: 7px;
+}
+
+/* Селектор атрибута [type="text"]. */
+input[type="text"] {
+    width: 190px;
+    padding: 8px 10px;
+    border: 1px solid #cfd9e3;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #233247;
+    font: inherit;
+    font-size: 0.76rem;
+}
+
+/* Псевдокласс :focus для поля ввода. */
+input[type="text"]:focus {
+    outline: 3px solid rgba(47, 128, 201, 0.18);
+    border-color: #2f80c9;
+}
+
+.filter-form__button {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 7px;
+    background-color: #1769aa;
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.76rem;
+    transition: background-color 160ms ease;
+}
+
+.filter-form__button:hover,
+.filter-form__button:focus {
+    outline: 3px solid rgba(47, 128, 201, 0.18);
+    background-color: #125487;
+}
+
+.filter-form__button:active {
+    background-color: #0e4169;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.telemetry-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.78rem;
+}
+
+.telemetry-table th {
+    padding: 11px 10px;
+    background-color: #f1f5f9;
+    color: #586d83;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+}
+
+.telemetry-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #edf1f5;
+    color: #44586d;
+}
+
+/* Псевдокласс :nth-child(even) выделяет каждую чётную строку. */
+.telemetry-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.table-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background-color: #e4f5ec;
+    color: #167447;
+    font-size: 0.68rem;
+    font-weight: 750;
+}
+
+/* Демонстрация каскада: ID-селектор сильнее селектора класса .status-chip. */
+#critical-status {
+    background-color: #fde8e7;
+    color: red;
+}
+
+.table-caption {
+    margin-top: 9px;
+    color: #8997a7;
+    font-size: 0.69rem;
+    font-style: italic;
+}
+
+/* =========================================================
+   6. Журнал событий и псевдоэлементы
+   ========================================================= */
+.event-list {
+    display: grid;
+    gap: 9px;
+    list-style: none;
+}
+
+.event-list__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-left: 3px solid #2f80c9;
+    border-radius: 7px;
+    background-color: #f4f8fc;
+}
+
+.event-list__item--warning {
+    border-left-color: #d97706;
+    background-color: #fff8ec;
+}
+
+.event-list__item--critical {
+    border-left-color: #c0392b;
+    background-color: #fff1f0;
+}
+
+/* Псевдоэлемент ::before добавляет декоративный маркер событию. */
+.event-list__item::before {
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background-color: #2f80c9;
+    content: "";
+    transform: translateY(-50%);
+}
+
+.event-list__item--warning::before {
+    background-color: #d97706;
+}
+
+.event-list__item--critical::before {
+    background-color: #c0392b;
+}
+
+.event-list__time {
+    color: #8292a5;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.event-list__item strong {
+    color: #30465d;
+    font-size: 0.82rem;
+}
+
+.event-list__item p {
+    margin-top: 2px;
+    color: #7b8b9d;
+    font-size: 0.72rem;
+}
+
+.event-level {
+    color: #60758b;
+    font-size: 0.68rem;
+}
+
+/* Псевдокласс :first-child для первого события. */
+.event-list > li:first-child .event-level {
+    color: #1769aa;
+    font-weight: 750;
+}
+
+/* Псевдоэлемент ::after дополняет заголовок декоративной линией. */
+.connection-panel h2::after {
+    display: inline-block;
+    width: 28px;
+    height: 3px;
+    margin-left: 10px;
+    border-radius: 3px;
+    background-color: #2f80c9;
+    content: "";
+    vertical-align: middle;
+}
+
+.connection-panel p {
+    margin-top: 9px;
+    color: #60758b;
+    font-size: 0.8rem;
+}
+
+.connection-panel__inline {
+    color: navy;
+}
+
+/* =========================================================
+   7. Подвал и адаптивность
+   ========================================================= */
+.app-footer {
+    padding: 15px;
+    background-color: #142b45;
+    color: #d7e5f2;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 1050px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .group-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        padding: 14px 16px;
+        border-right: 0;
+        border-bottom: 1px solid #dfe6ee;
+    }
+
+    .main-nav > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .main-nav > ul > li {
+        flex: 0 0 auto;
+    }
+
+    .main-nav a {
+        margin: 0;
+        padding: 7px 9px;
+        font-size: 0.78rem;
+    }
+
+    .sidebar__footer {
+        display: none;
+    }
+
+    .dashboard {
+        padding: 18px 14px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .header-meta {
+        justify-items: start;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .content-panel {
+        padding: 15px;
+    }
+
+    .panel-heading--tools {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-form,
+    input[type="text"] {
+        width: 100%;
+    }
+
+    .event-list__item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

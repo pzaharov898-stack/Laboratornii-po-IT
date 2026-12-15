@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерфейс оператора робототехнической системы</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Внутренний способ: особая подпись учебного примера. */
+        .inline-example {
+            color: rgb(25, 135, 84);
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__mark">RS</span>
+            <div>
+                <p class="topbar__caption">CONTROL SYSTEM</p>
+                <h1 id="dashboard-title">Пульт оператора</h1>
+            </div>
+        </div>
+        <p class="topbar__status"><span class="status-dot"></span> Система подключена</p>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar" aria-label="Навигация по панели">
+            <h2>Категории команд</h2>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="#sensors">Сенсоры</a></li>
+                    <li><a href="#commands">Команды</a></li>
+                    <li><a href="#queue">Очередь задач</a></li>
+                    <li><a href="#events">События</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar__operator">
+                <span class="sidebar__operator-label">Оператор смены</span>
+                <strong>Пост № 01</strong>
+                <span class="sidebar__operator-state">Авторизован</span>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="intro" aria-labelledby="intro-title">
+                <p class="section-kicker">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+                <h2 id="intro-title">Обзор робототехнической системы</h2>
+                <p class="intro__text">Состояние сенсоров, доступные категории команд и текущая очередь задач отображаются в едином интерфейсе оператора.</p>
+            </section>
+
+            <section class="panel" id="sensors" aria-labelledby="sensors-title">
+                <div class="panel__heading">
+                    <div>
+                        <p class="section-kicker">ТЕЛЕМЕТРИЯ</p>
+                        <h2 id="sensors-title">Карточки сенсоров</h2>
+                    </div>
+                    <span class="panel__meta">Обновлено: 13:45:20</span>
+                </div>
+                <div class="sensor-list">
+                    <article class="sensor-card">
+                        <div class="sensor-card__header"><span class="sensor-card__code">SNS-01</span><span class="pill pill--ok">Активен</span></div>
+                        <h3>Датчик положения</h3>
+                        <p class="sensor-card__reading">0,42 <span>м</span></p>
+                        <p class="sensor-card__description">Положение исполнительного механизма</p>
+                    </article>
+                    <article class="sensor-card">
+                        <div class="sensor-card__header"><span class="sensor-card__code">SNS-02</span><span class="pill pill--ok">Активен</span></div>
+                        <h3>Датчик усилия</h3>
+                        <p class="sensor-card__reading">12,8 <span>Н</span></p>
+                        <p class="sensor-card__description">Текущая нагрузка на захват</p>
+                    </article>
+                    <article class="sensor-card sensor-card--attention">
+                        <div class="sensor-card__header"><span class="sensor-card__code">SNS-03</span><span class="pill pill--attention">Проверка</span></div>
+                        <h3>Датчик температуры</h3>
+                        <p class="sensor-card__reading">46,2 <span>°C</span></p>
+                        <p class="sensor-card__description">Значение приближается к порогу</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel" id="commands" aria-labelledby="commands-title">
+                <div class="panel__heading">
+                    <div>
+                        <p class="section-kicker">УПРАВЛЕНИЕ</p>
+                        <h2 id="commands-title">Категории команд</h2>
+                    </div>
+                </div>
+                <div class="command-grid">
+                    <article class="command-card">
+                        <span class="command-card__number">01</span>
+                        <h3>Перемещение</h3>
+                        <p>Команды позиционирования и перемещения механизма.</p>
+                    </article>
+                    <article class="command-card">
+                        <span class="command-card__number">02</span>
+                        <h3>Диагностика</h3>
+                        <p>Проверка состояния узлов и получение телеметрии.</p>
+                    </article>
+                    <article class="command-card">
+                        <span class="command-card__number">03</span>
+                        <h3>Обслуживание</h3>
+                        <p>Регламентные операции и сервисные процедуры.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="panel" id="queue" aria-labelledby="queue-title">
+                <div class="panel__heading">
+                    <div>
+                        <p class="section-kicker">ПЛАНИРОВАНИЕ</p>
+                        <h2 id="queue-title">Очередь задач</h2>
+                    </div>
+                </div>
+                <ul class="task-list">
+                    <li><span class="task-list__index">01</span><span>Проверка сенсорного контура</span><span class="task-state task-state--done">Выполнено</span></li>
+                    <li><span class="task-list__index">02</span><span>Калибровка датчика положения</span><span class="task-state task-state--running">В работе</span></li>
+                    <li><span class="task-list__index">03</span><span>Подготовка диагностического отчёта</span><span class="task-state">Ожидание</span></li>
+                </ul>
+            </section>
+
+            <section class="panel event-panel" id="events" aria-labelledby="events-title">
+                <h2 id="events-title">События и примеры подключения CSS</h2>
+                <p class="event-panel__message">13:42 · Диагностика сенсорного контура завершена.</p>
+                <p class="event-panel__message event-panel__message--warning">13:44 · Требуется проверить показание SNS-03.</p>
+                <p class="inline-example">Внутренний CSS: оформление этой строки задано в элементе style.</p>
+                <p class="event-panel__inline" style="text-decoration: underline;">Встроенный CSS: подчёркивание задано атрибутом style.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer"><p>Учебный интерфейс оператора · Лабораторная работа № 4</p></footer>
+</body>
+</html>
